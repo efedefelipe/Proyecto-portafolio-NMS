@@ -1,0 +1,31 @@
+RewriteEngine On
+
+# ----------------------------------------------------------------------
+# 1. FORZAR HTTPS (ACTIVAR SOLO EN SERVIDOR REAL)
+# ----------------------------------------------------------------------
+# Quita los signos '#' de las 2 lineas de abajo cuando tengas dominio real (.cl)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ----------------------------------------------------------------------
+# 2. SEGURIDAD DE DIRECTORIOS
+# ----------------------------------------------------------------------
+# Evita que curiosos vean la lista de tus archivos si entran a una carpeta
+Options -Indexes
+
+# ----------------------------------------------------------------------
+# 3. PROTEGER EL CEREBRO DEL SISTEMA (MEJORADO)
+# ----------------------------------------------------------------------
+# En lugar de hacer una lista blanca (que falla si olvidas un archivo),
+# usamos una LISTA NEGRA. Bloqueamos SOLO las carpetas privadas.
+# Nadie puede ejecutar scripts directamente de estas carpetas:
+RewriteRule ^(includes|layouts|libs)/.*\.php$ - [F,L]
+
+# ----------------------------------------------------------------------
+# 4. PROTEGER ARCHIVOS DE CONFIGURACIÓN
+# ----------------------------------------------------------------------
+# Bloquea acceso a logs o archivos de sistema
+<FilesMatch "\.(ini|log|env|htaccess)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

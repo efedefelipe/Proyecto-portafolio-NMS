@@ -65,7 +65,7 @@ $js_cat_data   = json_encode($cat_data);
         color: #555;
     }
 
-    /* Animación para header, menú y sidebar */
+    
     .header,
     .navbar,
     .page-header,
